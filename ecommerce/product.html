@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | NEXUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+        .page-header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .page-header-content p {
+            color: var(--text-secondary);
+        }
+        .product-detail-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .product-gallery {
+            position: relative;
+        }
+        .main-image {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .thumbnail-list {
+            display: flex;
+            gap: 1rem;
+        }
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        .thumbnail.active, .thumbnail:hover {
+            border-color: var(--primary);
+        }
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-detail-info h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .product-detail-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .detail-current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .detail-original-price {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        .product-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        .product-features {
+            margin-bottom: 2rem;
+        }
+        .product-features h3 {
+            margin-bottom: 1rem;
+        }
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .features-list li svg {
+            width: 18px;
+            height: 18px;
+            color: var(--success);
+        }
+        .add-to-cart-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 0.5rem;
+        }
+        .quantity-selector button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-size: 1.25rem;
+            transition: all var(--transition-fast);
+        }
+        .quantity-selector button:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .quantity-selector span {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .product-meta {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .meta-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .meta-item strong {
+            color: var(--text);
+        }
+        @media (max-width: 968px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-image {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-cube">
+            <div class="cube-face front"></div>
+            <div class="cube-face back"></div>
+            <div class="cube-face right"></div>
+            <div class="cube-face left"></div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+        <div class="preloader-text">NEXUS</div>
+    </div>
+
+    <canvas id="particles-canvas" class="particles-bg"></canvas>
+
+    <div class="cursor-follower">
+        <div class="cursor-outer"></div>
+        <div class="cursor-inner"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-3d">
+                    <span class="logo-face front">N</span>
+                    <span class="logo-face back">N</span>
+                    <span class="logo-face right">N</span>
+                    <span class="logo-face left">N</span>
+                    <span class="logo-face top">N</span>
+                    <span class="logo-face bottom">N</span>
+                </span>
+                <span class="logo-text">EXUS</span>
+            </a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="product.html" class="nav-link active">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="wishlist-btn" id="wishlistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="cart-btn" id="cartBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+            <button class="search-close" id="searchClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Product Details</h1>
+            <p>View product information and add to cart</p>
+        </div>
+    </section>
+
+    <section class="product-detail-section">
+        <div class="product-detail-grid">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="mainImage" src="" alt="Product">
+                </div>
+                <div class="thumbnail-list" id="thumbnailList"></div>
+            </div>
+            <div class="product-detail-info" id="productDetailInfo"></div>
+        </div>
+    </section>
+
+    <section class="related-products">
+        <div class="section-header">
+            <span class="section-tag">You May Also Like</span>
+            <h2 class="section-title">Related Products</h2>
+        </div>
+        <div class="products-carousel">
+            <div class="carousel-track" id="relatedCarousel"></div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-3d">
+                            <span class="logo-face front">N</span>
+                            <span class="logo-face back">N</span>
+                            <span class="logo-face right">N</span>
+                            <span class="logo-face left">N</span>
+                            <span class="logo-face top">N</span>
+                            <span class="logo-face bottom">N</span>
+                        </span>
+                        <span class="logo-text">EXUS</span>
+                    </a>
+                    <p>Experience the future of shopping with our premium e-commerce platform.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.02-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Order Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">My Cart</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NEXUS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-overlay"></div>
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="cart-close" id="cartClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span class="total-amount" id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn-3d primary checkout-btn" id="checkoutBtn">
+                    <span class="btn-face front">Checkout</span>
+                    <span class="btn-face back">Checkout</span>
+                    <span class="btn-face left">Checkout</span>
+                    <span class="btn-face right">Checkout</span>
+                    <span class="btn-face top">Checkout</span>
+                    <span class="btn-face bottom">Checkout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="wishlist-drawer" id="wishlistDrawer">
+        <div class="wishlist-overlay"></div>
+        <div class="wishlist-panel">
+            <div class="wishlist-header">
+                <h3>Wishlist</h3>
+                <button class="wishlist-close" id="wishlistClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="wishlist-items" id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="quickViewModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-product" id="modalProduct"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="page-transition">
+        <div class="transition-layer"></div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id')) || 1;
+            
+            // Find product
+            const product = products.find(p => p.id === productId) || products[0];
+            
+            // Render product details
+            document.getElementById('mainImage').src = product.image;
+            
+            // Render thumbnails
+            const thumbnails = product.images || [product.image];
+            document.getElementById('thumbnailList').innerHTML = thumbnails.map((img, i) => `
+                <div class="thumbnail ${i === 0 ? 'active' : ''}" data-index="${i}">
+                    <img src="${img}" alt="Thumbnail ${i + 1}">
+                </div>
+            `).join('');
+            
+            // Thumbnail click handler
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                    document.getElementById('mainImage').src = thumb.querySelector('img').src;
+                });
+            });
+            
+            // Render product info
+            const info = document.getElementById('productDetailInfo');
+            info.innerHTML = `
+                <span class="product-category">${product.category}</span>
+                <h1>${product.name}</h1>
+                <div class="product-rating">
+                    <div class="rating-stars">
+                        ${generateStars(product.rating)}
+                    </div>
+                    <span>(${product.reviews} reviews)</span>
+                </div>
+                <div class="product-detail-price">
+                    <span class="detail-current-price">$${product.price.toFixed(2)}</span>
+                    ${product.originalPrice ? `<span class="detail-original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                </div>
+                <p class="product-description">${product.description}</p>
+                <div class="product-features">
+                    <h3>Features</h3>
+                    <ul class="features-list">
+                        ${product.features.map(f => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>${f}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="add-to-cart-section">
+                    <div class="quantity-selector">
+                        <button class="qty-minus">-</button>
+                        <span class="qty-value">1</span>
+                        <button class="qty-plus">+</button>
+                    </div>
+                    <button class="btn-3d primary add-to-cart-detail">
+                        <span class="btn-face front">Add to Cart</span>
+                        <span class="btn-face back">Add to Cart</span>
+                        <span class="btn-face left">Add to Cart</span>
+                        <span class="btn-face right">Add to Cart</span>
+                        <span class="btn-face top">Add to Cart</span>
+                        <span class="btn-face bottom">Add to Cart</span>
+                    </button>
+                </div>
+                <div class="product-meta">
+                    <div class="meta-item"><strong>SKU:</strong> NEX-${product.id.toString().padStart(4, '0')}</div>
+                    <div class="meta-item"><strong>Category:</strong> ${product.category}</div>
+                    <div class="meta-item"><strong>Stock:</strong> ${product.stock} available</div>
+                </div>
+            `;
+            
+            // Quantity selector
+            let qty = 1;
+            info.querySelector('.qty-minus').addEventListener('click', () => {
+                if (qty > 1) {
+                    qty--;
+                    info.querySelector('.qty-value').textContent = qty;
+                }
+            });
+            info.querySelector('.qty-plus').addEventListener('click', () => {
+                qty++;
+                info.querySelector('.qty-value').textContent = qty;
+            });
+            
+            // Add to cart
+            info.querySelector('.add-to-cart-detail').addEventListener('click', () => {
+                cart.addItem(product, qty);
+            });
+            
+            // Related products
+            const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+            document.getElementById('relatedCarousel').innerHTML = [...related, ...related].map(p => `
+                <div class="product-card" data-id="${p.id}">
+                    <div class="product-card-inner">
+                        ${p.badge ? `<span class="product-badge ${p.badge}">${p.badge}</span>` : ''}
+                        <div class="product-image">
+                            <img src="${p.image}" alt="${p.name}">
+                            <div class="product-overlay">
+                                <div class="product-actions">
+                                    <button class="product-action-btn add-to-cart" data-id="${p.id}">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">${p.category}</span>
+                            <h3 class="product-title"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+                            <div class="product-price">
+                                <span class="current-price">$${p.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Related products add to cart
+            document.querySelectorAll('#relatedCarousel .add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    const p = products.find(x => x.id === id);
+                    if (p) cart.addToCart(p);
+                });
+            });
+            
+            function generateStars(rating) {
+                const fullStars = Math.floor(rating);
+                let stars = '';
+                for (let i = 0; i < 5; i++) {
+                    if (i < fullStars) {
+                        stars += '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+                    } else {
+                        stars += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+                    }
+                }
+                return stars;
+            }
+        });
+    </script>
+</body>
+</html>

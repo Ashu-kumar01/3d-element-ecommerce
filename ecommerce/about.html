@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NEXUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .page-header { padding: 10rem 2rem 4rem; background: var(--bg-secondary); text-align: center; }
+        .about-section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image { border-radius: var(--radius-xl); overflow: hidden; }
+        .about-image img { width: 100%; height: 400px; object-fit: cover; }
+        .about-content h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .about-content p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+        .stat-box { text-align: center; padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { color: var(--text-secondary); }
+        .team-section { padding: 4rem 2rem; background: var(--bg-secondary); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 1200px; margin: 3rem auto 0; }
+        .team-member { text-align: center; }
+        .team-image { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; margin: 0 auto 1rem; border: 3px solid var(--primary); }
+        .team-image img { width: 100%; height: 100%; object-fit: cover; }
+        .team-name { font-size: 1.25rem; margin-bottom: 0.25rem; }
+        .team-role { color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 968px) { .about-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="preloader"><div class="preloader-cube"><div class="cube-face front"></div><div class="cube-face back"></div><div class="cube-face right"></div><div class="cube-face left"></div><div class="cube-face top"></div><div class="cube-face bottom"></div></div><div class="preloader-text">NEXUS</div></div>
+    <canvas id="particles-canvas" class="particles-bg"></canvas>
+    <div class="cursor-follower"><div class="cursor-outer"></div><div class="cursor-inner"></div></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-3d"><span class="logo-face front">N</span><span class="logo-face back">N</span><span class="logo-face right">N</span><span class="logo-face left">N</span><span class="logo-face top">N</span><span class="logo-face bottom">N</span></span>
+                <span class="logo-text">EXUS</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="product.html" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="cart-count">0</span></button>
+                <div class="hamburger" id="hamburger"><span></span><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content"><h1>About NEXUS</h1><p>Pioneering the future of e-commerce</p></div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=600&fit=crop" alt="About NEXUS">
+            </div>
+            <div class="about-content">
+                <h2>Redefining Online Shopping</h2>
+                <p>NEXUS was born from a simple vision: to revolutionize the way people shop online. We combine cutting-edge 3D technology with premium products to create an immersive shopping experience like never before.</p>
+                <p>Our platform features advanced animations, 3D product visualizations, and a seamless user interface designed to delight customers at every interaction. We believe shopping should be an experience, not just a transaction.</p>
+                <p>With a curated selection of premium products across electronics, fashion, and lifestyle categories, we're committed to bringing you the best in modern retail.</p>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number" data-count="500">0</div><div class="stat-label">Products</div></div>
+            <div class="stat-box"><div class="stat-number" data-count="50">0</div><div class="stat-label">Brands</div></div>
+            <div class="stat-box"><div class="stat-number" data-count="98">0</div><div class="stat-label">% Satisfaction</div></div>
+            <div class="stat-box"><div class="stat-number" data-count="24">0</div><div class="stat-label">/7 Support</div></div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header"><span class="section-tag">Our Team</span><h2 class="section-title">Meet the Innovators</h2></div>
+        <div class="team-grid">
+            <div class="team-member"><div class="team-image"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Team Member"></div><h3 class="team-name">Alex Chen</h3><p class="team-role">CEO & Founder</p></div>
+            <div class="team-member"><div class="team-image"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop" alt="Team Member"></div><h3 class="team-name">Sarah Johnson</h3><p class="team-role">Head of Design</p></div>
+            <div class="team-member"><div class="team-image"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Team Member"></div><h3 class="team-name">Michael Park</h3><p class="team-role">Lead Developer</p></div>
+            <div class="team-member"><div class="team-image"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop" alt="Team Member"></div><h3 class="team-name">Emily Davis</h3><p class="team-role">Marketing Director</p></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo"><span class="logo-3d"><span class="logo-face front">N</span><span class="logo-face back">N</span><span class="logo-face right">N</span><span class="logo-face left">N</span><span class="logo-face top">N</span><span class="logo-face bottom">N</span></span><span class="logo-text">EXUS</span></a>
+                    <p>Experience the future of shopping with our premium e-commerce platform.</p>
+                </div>
+                <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+                <div class="footer-links"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 NEXUS. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
